@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Game Database
+leaderboard.json
+leaderboard.json.tmp
+
+# SSL Certificates
+cert.pem
+key.pem
+openssl.cnf
