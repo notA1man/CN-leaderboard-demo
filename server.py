@@ -99,6 +99,10 @@ def start_server():
     # SSL context creation
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(certfile="cert.pem", keyfile="key.pem")
+    
+    # Enable Mutual TLS (Verify Client)
+    context.verify_mode = ssl.CERT_REQUIRED
+    context.load_verify_locations(cafile="cert.pem")
 
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

@@ -32,14 +32,15 @@ RED         = (220, 70, 70)
 
 def _tcp_request(payload):
     try:
-        # Create unverified SSL context since certificates are self-signed
-        context = ssl.create_default_context()
+        context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
+        context.load_verify_locations("cert.pem")
+        context.verify_mode = ssl.CERT_REQUIRED
         context.check_hostname = False
-        context.verify_mode = ssl.CERT_NONE
+        context.load_cert_chain(certfile="cert.pem", keyfile="key.pem")
 
         with socket.create_connection((TCP_HOST, TCP_PORT), timeout=4.0) as sock:
             with context.wrap_socket(sock, server_hostname=TCP_HOST) as s:
-                s.sendall(json.dumps(payload).encode('utf-8'))
+                s.sendall(json.dumps(payload).encode('utf-8'))  
                 data = s.recv(4096).decode('utf-8')
                 if data:
                     return json.loads(data)
